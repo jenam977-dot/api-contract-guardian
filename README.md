@@ -103,6 +103,20 @@ are fully resolved.
 `examples/petstore-v1.json` → `examples/petstore-v2.json` ships with the
 repo — run the guardian on them to see a full report.
 
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
+
 ## License
 
 MIT
