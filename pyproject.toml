@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-contract-guardian"
+version = "0.1.0"
+description = "Direction-aware OpenAPI diff: breaking changes, risk score, rename detection and client migration guide"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manas Jena" }]
+keywords = ["openapi", "api", "breaking-changes", "contract", "cli", "ci"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+api-guardian = "api_contract_guardian.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jenam977-dot/api-contract-guardian"
+Repository = "https://github.com/jenam977-dot/api-contract-guardian"
+
+[tool.setuptools.packages.find]
+where = ["src"]
