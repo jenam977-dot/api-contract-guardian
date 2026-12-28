@@ -1,0 +1,49 @@
+name: API Contract Guardian
+description: Detect breaking OpenAPI contract changes in CI before they ship.
+author: Manas Jena
+branding:
+  icon: git-compare
+  color: red
+inputs:
+  old:
+    description: Baseline OpenAPI spec (JSON or YAML)
+    required: true
+  new:
+    description: Candidate OpenAPI spec (JSON or YAML)
+    required: true
+  fail-on:
+    description: "Fail the job on: breaking, warning or never"
+    required: false
+    default: "breaking"
+  format:
+    description: "Report format: table, json, markdown or html"
+    required: false
+    default: "table"
+  version:
+    description: api-contract-guardian version to install from PyPI (empty = latest)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install API Contract Guardian
+      shell: bash
+      env:
+        ACG_VERSION: ${{ inputs.version }}
+      run: |
+        if [ -n "$ACG_VERSION" ]; then
+          pip install "api-contract-guardian==$ACG_VERSION"
+        else
+          pip install api-contract-guardian
+        fi
+    - name: Check API contract
+      shell: bash
+      env:
+        ACG_OLD: ${{ inputs.old }}
+        ACG_NEW: ${{ inputs.new }}
+        ACG_FAIL_ON: ${{ inputs.fail-on }}
+        ACG_FORMAT: ${{ inputs.format }}
+      run: api-guardian "$ACG_OLD" "$ACG_NEW" --fail-on "$ACG_FAIL_ON" --format "$ACG_FORMAT"

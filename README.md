@@ -7,6 +7,19 @@ risk score, severity-graded findings with stable rule codes, probable-rename
 detection, a suggested semver bump, and a ready-to-send migration guide for
 your clients. Table, JSON, Markdown or a self-contained HTML report.
 
+As a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: jenam977-dot/api-contract-guardian@v0.2.0
+  with:
+    old: openapi-v1.yaml
+    new: openapi-v2.yaml
+    fail-on: breaking
+```
+
+Or directly:
+
 ```bash
 pip install api-contract-guardian
 api-guardian openapi-v1.yaml openapi-v2.yaml
